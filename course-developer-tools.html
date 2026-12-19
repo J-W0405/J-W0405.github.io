@@ -70,6 +70,11 @@
   .ad-slot{margin:36px 0;}
   .ad-slot .box{border:1.5px dashed var(--line);background:#ece8dc;color:var(--muted);font-family:'JetBrains Mono',monospace;font-size:12px;text-align:center;padding:18px;}
   footer{margin-top:60px;border-top:2px solid var(--ink);padding:24px;font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;max-width:820px;margin-left:auto;margin-right:auto;}
+
+  a:focus-visible, button:focus-visible{outline:2px solid #9c5d10;outline-offset:3px;}
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.01ms !important;animation-iteration-count:1 !important;transition-duration:0.01ms !important;}
+  }
 </style>
 </head>
 <body>
@@ -101,10 +106,10 @@
   </div>
 
   <div class="trust-strip">
-    <div class="trust-item"><span class="ic">🔒</span><strong>Secure checkout</strong>Handled by Gumroad — we never see your card</div>
-    <div class="trust-item"><span class="ic">↩️</span><strong>Cancel anytime</strong>No contract, no lock-in</div>
-    <div class="trust-item"><span class="ic">🧾</span><strong>Clear policies</strong><a href="terms-of-service.html" style="color:#206b53;">Read our terms</a></div>
-    <div class="trust-item"><span class="ic">📧</span><strong>Real support</strong><a href="mailto:devnotes.help@gmail.com" style="color:#206b53;">devnotes.help@gmail.com</a></div>
+    <div class="trust-item"><span class="ic" aria-hidden="true">🔒</span><strong>Secure checkout</strong>Handled by Gumroad — we never see your card</div>
+    <div class="trust-item"><span class="ic" aria-hidden="true">↩️</span><strong>Cancel anytime</strong>No contract, no lock-in</div>
+    <div class="trust-item"><span class="ic" aria-hidden="true">🧾</span><strong>Clear policies</strong><a href="terms-of-service.html" style="color:#206b53;">Read our terms</a></div>
+    <div class="trust-item"><span class="ic" aria-hidden="true">📧</span><strong>Real support</strong><a href="mailto:devnotes.help@gmail.com" style="color:#206b53;">devnotes.help@gmail.com</a></div>
   </div>
 
   <div class="lesson-list" id="lesson-list">
@@ -190,7 +195,12 @@
         document.querySelectorAll('#lesson-list .lesson[data-url]').forEach(function(row){
           var url = row.getAttribute('data-url');
           row.style.cursor = 'pointer';
+          row.setAttribute('tabindex', '0');
+          row.setAttribute('role', 'link');
           row.addEventListener('click', function(){ window.location.href = url; });
+          row.addEventListener('keydown', function(e){
+            if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); window.location.href = url; }
+          });
           var num = row.querySelector('.num');
           if(num) num.textContent = '→';
           var status = row.querySelector('.status');

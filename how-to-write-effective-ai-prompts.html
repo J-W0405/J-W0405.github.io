@@ -87,6 +87,11 @@
   .ad-slot{max-width:720px;margin:36px auto;padding:0 24px;}
   .ad-slot .box{border:1.5px dashed var(--line);background:#ece8dc;color:var(--muted);font-family:'JetBrains Mono',monospace;font-size:12px;text-align:center;padding:18px;}
   footer{margin-top:60px;border-top:2px solid var(--ink);padding:24px;font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;}
+
+  a:focus-visible, button:focus-visible{outline:2px solid #9c5d10;outline-offset:3px;}
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.01ms !important;animation-iteration-count:1 !important;transition-duration:0.01ms !important;}
+  }
 </style>
 </head>
 <body>
@@ -189,12 +194,12 @@ next sprint? Consider time cost, risk, and what breaks if I wait."</div>
 
 <div class="cross-promo">
   <a class="promo-card course" href="index.html#courses">
-    <span class="ic">🎓</span>
+    <span class="ic" aria-hidden="true">🎓</span>
     <strong>Want to go deeper?</strong>
     <span>Explore the full devnotes courses — HTML &amp; CSS, JavaScript, and Developer Tools.</span>
   </a>
   <a class="promo-card donate" href="https://ko-fi.com/jw0405" target="_blank" rel="noopener">
-    <span class="ic">☕</span>
+    <span class="ic" aria-hidden="true">☕</span>
     <strong>Enjoying devnotes?</strong>
     <span>If this helped, consider buying a coffee — it keeps the lessons free and ad-light.</span>
   </a>
