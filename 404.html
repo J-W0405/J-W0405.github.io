@@ -2,7 +2,24 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7954849947139093" crossorigin="anonymous"></script>
+<script>
+  // Ads only load after cookie consent is given -- see Privacy Policy > Cookie Policy
+  (function(){
+    function dnLoadAds(){
+      if(window.__dnAdsLoaded) return;
+      window.__dnAdsLoaded = true;
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7954849947139093";
+      s.crossOrigin = "anonymous";
+      document.head.appendChild(s);
+    }
+    window.dnLoadAds = dnLoadAds;
+    try{
+      if(localStorage.getItem('devnotes-cookie-consent') === 'accept'){ dnLoadAds(); }
+    }catch(e){}
+  })();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="Page not found — devnotes.">
 <meta name="robots" content="noindex">
@@ -18,9 +35,9 @@
   a{color:inherit;text-decoration:none;}
   header{border-bottom:2px solid var(--ink);padding:16px 24px;}
   .logo{font-family:'JetBrains Mono',monospace;font-weight:800;font-size:18px;letter-spacing:-0.5px;}
-  .logo span{color:var(--amber);}
+  .logo span{color:#9c5d10;}
   main{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px 24px;}
-  .code{font-family:'JetBrains Mono',monospace;font-weight:800;font-size:80px;color:var(--amber);line-height:1;}
+  .code{font-family:'JetBrains Mono',monospace;font-weight:800;font-size:80px;color:#9c5d10;line-height:1;}
   .term{
     background:var(--ink);color:#c9d1d9;font-family:'JetBrains Mono',monospace;font-size:14px;
     padding:16px 20px;border-radius:8px;margin:20px 0 30px;text-align:left;max-width:420px;width:100%;
@@ -52,6 +69,30 @@
 </main>
 
 <footer>© 2026 devnotes</footer>
+
+<div id="dn-cookie-banner" role="dialog" aria-label="Cookie consent" style="display:none;position:fixed;left:16px;right:16px;bottom:16px;max-width:560px;margin:0 auto;background:#151b23;color:#f4f2ec;border-radius:8px;padding:16px 18px;font-family:'IBM Plex Sans',sans-serif;font-size:13.5px;box-shadow:0 6px 20px rgba(0,0,0,.25);z-index:9999;">
+  <p style="margin:0 0 10px;">This site uses cookies to understand usage and show relevant ads. <a href="privacy-policy.html" style="color:#3fa980;text-decoration:underline;">Learn more</a></p>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;">
+    <button onclick="dnCookieChoice('accept')" style="font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;padding:8px 14px;border-radius:5px;border:none;cursor:pointer;background:#3fa980;color:#151b23;">Accept all</button>
+    <button onclick="dnCookieChoice('reject')" style="font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;padding:8px 14px;border-radius:5px;border:1px solid #555;cursor:pointer;background:transparent;color:#f4f2ec;">Reject non-essential</button>
+  </div>
+</div>
+<script>
+  function dnCookieChoice(choice){
+    try{ localStorage.setItem('devnotes-cookie-consent', choice); }catch(e){}
+    if(choice === 'accept' && typeof dnLoadAds === 'function'){ dnLoadAds(); }
+    var b = document.getElementById('dn-cookie-banner');
+    if(b) b.style.display = 'none';
+  }
+  document.addEventListener('DOMContentLoaded', function(){
+    try{
+      if(!localStorage.getItem('devnotes-cookie-consent')){
+        var b = document.getElementById('dn-cookie-banner');
+        if(b) b.style.display = 'block';
+      }
+    }catch(e){}
+  });
+</script>
 
 </body>
 </html>

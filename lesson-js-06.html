@@ -3,17 +3,65 @@
 <head>
 <meta charset="UTF-8">
 <script>
+  // Guard: a license key must exist AND be confirmed LIVE with Gumroad on every
+  // load. Just having "devnotes-license-verified" set to true in localStorage
+  // is no longer enough by itself (someone could type that straight into the
+  // browser console without ever paying) -- the real check now happens against
+  // Gumroad's own server, every single time this page loads.
   (function(){
-    try{
-      if(localStorage.getItem('devnotes-license-verified') !== 'true'){
-        window.location.replace('unlock.html');
-      }
-    }catch(e){
-      window.location.replace('unlock.html');
-    }
+    var GUMROAD_PRODUCT_ID = "B-FRZh2tyt13qC1VM_06SQ==";
+    var key;
+    try{ key = localStorage.getItem('devnotes-license-key'); }
+    catch(e){ window.location.replace('unlock.html'); return; }
+
+    if(!key){ window.location.replace('unlock.html'); return; }
+
+    document.documentElement.style.visibility = 'hidden';
+
+    var body = new URLSearchParams();
+    body.append('product_id', GUMROAD_PRODUCT_ID);
+    body.append('license_key', key);
+    body.append('increment_uses_count', 'false');
+
+    fetch('https://api.gumroad.com/v2/licenses/verify', { method: 'POST', body: body })
+      .then(function(r){ return r.json(); })
+      .then(function(data){
+        if(data && data.success){
+          try{ localStorage.setItem('devnotes-license-verified', 'true'); }catch(e){}
+          document.documentElement.style.visibility = '';
+        } else {
+          try{
+            localStorage.removeItem('devnotes-license-verified');
+            localStorage.removeItem('devnotes-license-key');
+          }catch(e){}
+          window.location.replace('unlock.html');
+        }
+      })
+      .catch(function(){
+        // Gumroad unreachable right now (offline / brief outage) -- don't lock
+        // out someone who already has a real key over a network hiccup.
+        document.documentElement.style.visibility = '';
+      });
   })();
 </script>
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7954849947139093" crossorigin="anonymous"></script>
+<script>
+  // Ads only load after cookie consent is given -- see Privacy Policy > Cookie Policy
+  (function(){
+    function dnLoadAds(){
+      if(window.__dnAdsLoaded) return;
+      window.__dnAdsLoaded = true;
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7954849947139093";
+      s.crossOrigin = "anonymous";
+      document.head.appendChild(s);
+    }
+    window.dnLoadAds = dnLoadAds;
+    try{
+      if(localStorage.getItem('devnotes-cookie-consent') === 'accept'){ dnLoadAds(); }
+    }catch(e){}
+  })();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="Lesson 6: Final project — build a real interactive to-do list combining everything from the JavaScript Basics course.">
 <meta name="robots" content="noindex">
@@ -34,7 +82,7 @@
   a{color:inherit;}
   header{border-bottom:2px solid var(--ink);padding:16px 24px;display:flex;align-items:center;justify-content:space-between;background:var(--paper);position:sticky;top:0;z-index:10;}
   .logo{font-family:'JetBrains Mono',monospace;font-weight:800;font-size:18px;letter-spacing:-0.5px;text-decoration:none;}
-  .logo span{color:var(--amber);}
+  .logo span{color:#9c5d10;}
   .back{font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--muted);text-decoration:none;}
   .member-bar{background:var(--ink);color:#c9d1d9;text-align:center;font-family:'JetBrains Mono',monospace;font-size:12px;padding:8px 16px;}
   .member-bar span{color:var(--mint);}
@@ -43,8 +91,8 @@
   .complete-btn.done{background:var(--mint);border-color:var(--mint);color:var(--ink);}
   main{max-width:720px;margin:0 auto;padding:16px 24px 30px;}
   .crumbs{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--muted);margin-bottom:18px;}
-  .crumbs a{color:var(--mint);}
-  .filetag{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--mint);background:#eaf5ef;display:inline-block;padding:2px 8px;border-radius:3px;margin-bottom:16px;}
+  .crumbs a{color:#206b53;}
+  .filetag{font-family:'JetBrains Mono',monospace;font-size:11px;color:#206b53;background:#eaf5ef;display:inline-block;padding:2px 8px;border-radius:3px;margin-bottom:16px;}
   h1{font-family:'JetBrains Mono',monospace;font-weight:800;font-size:30px;line-height:1.2;letter-spacing:-0.5px;margin-bottom:14px;}
   .meta{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--muted);margin-bottom:30px;border-bottom:1px dashed var(--line);padding-bottom:20px;}
   .lede{font-size:17px;color:#3a352b;margin-bottom:28px;}
@@ -74,9 +122,9 @@
   .live-todo li span.done{text-decoration:line-through;color:var(--muted);}
   .live-todo li button{background:transparent;color:#c0392b;border:none;font-family:'JetBrains Mono',monospace;font-size:12px;cursor:pointer;padding:4px 8px;}
   .callout{background:var(--panel);border:1.5px solid var(--line);border-left:4px solid var(--amber);padding:16px 18px;margin:22px 0;font-size:14.5px;}
-  .callout .label{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--amber);text-transform:uppercase;letter-spacing:1px;margin-bottom:6px;}
+  .callout .label{font-family:'JetBrains Mono',monospace;font-size:11px;color:#9c5d10;text-transform:uppercase;letter-spacing:1px;margin-bottom:6px;}
   .callout.exercise{border-left-color:var(--mint);}
-  .callout.exercise .label{color:var(--mint);}
+  .callout.exercise .label{color:#206b53;}
   .completion-banner{background:linear-gradient(135deg,var(--mint),var(--amber));border-radius:10px;padding:30px 28px;margin:30px 0;text-align:center;color:var(--ink);}
   .completion-banner .big{font-family:'JetBrains Mono',monospace;font-weight:800;font-size:22px;margin-bottom:6px;}
   .completion-banner p{color:#151b23;font-size:14.5px;max-width:46ch;margin:0 auto;}
@@ -227,6 +275,7 @@
 <script>
   function dnCookieChoice(choice){
     try{ localStorage.setItem('devnotes-cookie-consent', choice); }catch(e){}
+    if(choice === 'accept' && typeof dnLoadAds === 'function'){ dnLoadAds(); }
     var b = document.getElementById('dn-cookie-banner');
     if(b) b.style.display = 'none';
   }

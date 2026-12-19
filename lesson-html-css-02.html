@@ -3,18 +3,65 @@
 <head>
 <meta charset="UTF-8">
 <script>
-  // Guard: redirect immediately if not verified — runs before content is visible
+  // Guard: a license key must exist AND be confirmed LIVE with Gumroad on every
+  // load. Just having "devnotes-license-verified" set to true in localStorage
+  // is no longer enough by itself (someone could type that straight into the
+  // browser console without ever paying) -- the real check now happens against
+  // Gumroad's own server, every single time this page loads.
   (function(){
-    try{
-      if(localStorage.getItem('devnotes-license-verified') !== 'true'){
-        window.location.replace('unlock.html');
-      }
-    }catch(e){
-      window.location.replace('unlock.html');
-    }
+    var GUMROAD_PRODUCT_ID = "B-FRZh2tyt13qC1VM_06SQ==";
+    var key;
+    try{ key = localStorage.getItem('devnotes-license-key'); }
+    catch(e){ window.location.replace('unlock.html'); return; }
+
+    if(!key){ window.location.replace('unlock.html'); return; }
+
+    document.documentElement.style.visibility = 'hidden';
+
+    var body = new URLSearchParams();
+    body.append('product_id', GUMROAD_PRODUCT_ID);
+    body.append('license_key', key);
+    body.append('increment_uses_count', 'false');
+
+    fetch('https://api.gumroad.com/v2/licenses/verify', { method: 'POST', body: body })
+      .then(function(r){ return r.json(); })
+      .then(function(data){
+        if(data && data.success){
+          try{ localStorage.setItem('devnotes-license-verified', 'true'); }catch(e){}
+          document.documentElement.style.visibility = '';
+        } else {
+          try{
+            localStorage.removeItem('devnotes-license-verified');
+            localStorage.removeItem('devnotes-license-key');
+          }catch(e){}
+          window.location.replace('unlock.html');
+        }
+      })
+      .catch(function(){
+        // Gumroad unreachable right now (offline / brief outage) -- don't lock
+        // out someone who already has a real key over a network hiccup.
+        document.documentElement.style.visibility = '';
+      });
   })();
 </script>
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7954849947139093" crossorigin="anonymous"></script>
+<script>
+  // Ads only load after cookie consent is given -- see Privacy Policy > Cookie Policy
+  (function(){
+    function dnLoadAds(){
+      if(window.__dnAdsLoaded) return;
+      window.__dnAdsLoaded = true;
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7954849947139093";
+      s.crossOrigin = "anonymous";
+      document.head.appendChild(s);
+    }
+    window.dnLoadAds = dnLoadAds;
+    try{
+      if(localStorage.getItem('devnotes-cookie-consent') === 'accept'){ dnLoadAds(); }
+    }catch(e){}
+  })();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="Lesson 2: Styling with CSS — colors, fonts, and spacing. Premium lesson for devnotes members.">
 <meta name="robots" content="noindex">
@@ -49,7 +96,7 @@
   a{color:inherit;}
   header{border-bottom:2px solid var(--ink);padding:16px 24px;display:flex;align-items:center;justify-content:space-between;background:var(--paper);position:sticky;top:0;z-index:10;}
   .logo{font-family:'JetBrains Mono',monospace;font-weight:800;font-size:18px;letter-spacing:-0.5px;text-decoration:none;}
-  .logo span{color:var(--amber);}
+  .logo span{color:#9c5d10;}
   .back{font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--muted);text-decoration:none;}
   .back:hover{color:var(--ink);}
 
@@ -72,8 +119,8 @@
 
   main{max-width:720px;margin:0 auto;padding:16px 24px 30px;}
   .crumbs{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--muted);margin-bottom:18px;}
-  .crumbs a{color:var(--mint);}
-  .filetag{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--mint);background:#eaf5ef;display:inline-block;padding:2px 8px;border-radius:3px;margin-bottom:16px;}
+  .crumbs a{color:#206b53;}
+  .filetag{font-family:'JetBrains Mono',monospace;font-size:11px;color:#206b53;background:#eaf5ef;display:inline-block;padding:2px 8px;border-radius:3px;margin-bottom:16px;}
   h1{font-family:'JetBrains Mono',monospace;font-weight:800;font-size:30px;line-height:1.2;letter-spacing:-0.5px;margin-bottom:14px;}
   .meta{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--muted);margin-bottom:30px;border-bottom:1px dashed var(--line);padding-bottom:20px;}
   .lede{font-size:17px;color:#3a352b;margin-bottom:28px;}
@@ -103,9 +150,9 @@
   td code{background:transparent;padding:0;}
 
   .callout{background:var(--panel);border:1.5px solid var(--line);border-left:4px solid var(--amber);padding:16px 18px;margin:22px 0;font-size:14.5px;}
-  .callout .label{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--amber);text-transform:uppercase;letter-spacing:1px;margin-bottom:6px;}
+  .callout .label{font-family:'JetBrains Mono',monospace;font-size:11px;color:#9c5d10;text-transform:uppercase;letter-spacing:1px;margin-bottom:6px;}
   .callout.exercise{border-left-color:var(--mint);}
-  .callout.exercise .label{color:var(--mint);}
+  .callout.exercise .label{color:#206b53;}
 
   .ad-slot{max-width:720px;margin:36px auto;padding:0 24px;}
   .ad-slot .box{border:1.5px dashed var(--line);background:#ece8dc;color:var(--muted);font-family:'JetBrains Mono',monospace;font-size:12px;text-align:center;padding:18px;}
@@ -357,6 +404,7 @@ h1 {
 <script>
   function dnCookieChoice(choice){
     try{ localStorage.setItem('devnotes-cookie-consent', choice); }catch(e){}
+    if(choice === 'accept' && typeof dnLoadAds === 'function'){ dnLoadAds(); }
     var b = document.getElementById('dn-cookie-banner');
     if(b) b.style.display = 'none';
   }

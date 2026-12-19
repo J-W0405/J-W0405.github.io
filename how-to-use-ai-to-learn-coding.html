@@ -2,7 +2,24 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7954849947139093" crossorigin="anonymous"></script>
+<script>
+  // Ads only load after cookie consent is given -- see Privacy Policy > Cookie Policy
+  (function(){
+    function dnLoadAds(){
+      if(window.__dnAdsLoaded) return;
+      window.__dnAdsLoaded = true;
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7954849947139093";
+      s.crossOrigin = "anonymous";
+      document.head.appendChild(s);
+    }
+    window.dnLoadAds = dnLoadAds;
+    try{
+      if(localStorage.getItem('devnotes-cookie-consent') === 'accept'){ dnLoadAds(); }
+    }catch(e){}
+  })();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="Learn how to use AI tools like Claude to learn coding faster, without just copy-pasting code you don't understand.">
 <meta property="og:title" content="How to Use AI to Learn Coding Faster — devnotes">
@@ -22,11 +39,11 @@
   a{color:inherit;}
   header{border-bottom:2px solid var(--ink);padding:16px 24px;display:flex;align-items:center;justify-content:space-between;background:var(--paper);position:sticky;top:0;z-index:10;}
   .logo{font-family:'JetBrains Mono',monospace;font-weight:800;font-size:18px;letter-spacing:-0.5px;text-decoration:none;}
-  .logo span{color:var(--amber);}
+  .logo span{color:#9c5d10;}
   .back{font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--muted);text-decoration:none;}
   .back:hover{color:var(--ink);}
   main{max-width:720px;margin:0 auto;padding:48px 24px 30px;}
-  .filetag{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--mint);background:#eaf5ef;display:inline-block;padding:2px 8px;border-radius:3px;margin-bottom:16px;}
+  .filetag{font-family:'JetBrains Mono',monospace;font-size:11px;color:#206b53;background:#eaf5ef;display:inline-block;padding:2px 8px;border-radius:3px;margin-bottom:16px;}
   h1{font-family:'JetBrains Mono',monospace;font-weight:800;font-size:32px;line-height:1.2;letter-spacing:-0.5px;margin-bottom:14px;}
   .meta{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--muted);margin-bottom:30px;border-bottom:1px dashed var(--line);padding-bottom:20px;}
   .lede{font-size:17px;color:#3a352b;margin-bottom:28px;}
@@ -36,7 +53,7 @@
   article li{margin-bottom:8px;}
   strong{color:var(--ink);}
   .callout{background:var(--panel);border:1.5px solid var(--line);border-left:4px solid var(--amber);padding:16px 18px;margin:22px 0;font-size:14.5px;}
-  .callout .label{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--amber);text-transform:uppercase;letter-spacing:1px;margin-bottom:6px;}
+  .callout .label{font-family:'JetBrains Mono',monospace;font-size:11px;color:#9c5d10;text-transform:uppercase;letter-spacing:1px;margin-bottom:6px;}
   .prompt-example{background:var(--ink);color:#c9d1d9;font-family:'JetBrains Mono',monospace;font-size:13.5px;padding:16px 18px;border-radius:6px;margin:18px 0;white-space:pre-wrap;line-height:1.6;}
   .prompt-example .p{color:var(--mint);}
   .cross-promo{max-width:720px;margin:36px auto;padding:0 24px;display:grid;grid-template-columns:1fr 1fr;gap:16px;}
@@ -53,7 +70,7 @@
     display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:18px;
   }
   .cta-block p{color:#c9d1d9;font-size:14px;max-width:38ch;margin:0;}
-  .cta-block .label{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--amber);text-transform:uppercase;letter-spacing:1px;margin-bottom:6px;display:block;}
+  .cta-block .label{font-family:'JetBrains Mono',monospace;font-size:11px;color:#9c5d10;text-transform:uppercase;letter-spacing:1px;margin-bottom:6px;display:block;}
   .cta-btns{display:flex;gap:10px;flex-wrap:wrap;}
   .cta-btn{font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:700;padding:11px 18px;border-radius:6px;text-decoration:none;white-space:nowrap;}
   .cta-btn.primary{background:var(--mint);color:#0d1a14;}
@@ -75,7 +92,7 @@
   <h1>How to Use AI (Like Claude) to Learn Coding Faster</h1>
   <div class="meta">8 min read · devnotes</div>
 
-  <img src="cover-ai-learn-coding.png" alt="" style="width:100%;border-radius:10px;margin-bottom:24px;display:block;">
+  <img src="cover-ai-learn-coding.png" alt="Chat bubble illustration comparing a weak prompt with a detailed AI tutor reply" style="width:100%;border-radius:10px;margin-bottom:24px;display:block;">
   <p class="lede">AI won't turn you into a programmer overnight — but used well, it can cut months off the confusion. The trick isn't asking it to "just do the code for you." It's using it as a patient tutor who never gets tired of your questions. Here's how to do that right.</p>
 
   <article>
@@ -166,6 +183,7 @@ correct once I show it to you."</div>
 <script>
   function dnCookieChoice(choice){
     try{ localStorage.setItem('devnotes-cookie-consent', choice); }catch(e){}
+    if(choice === 'accept' && typeof dnLoadAds === 'function'){ dnLoadAds(); }
     var b = document.getElementById('dn-cookie-banner');
     if(b) b.style.display = 'none';
   }

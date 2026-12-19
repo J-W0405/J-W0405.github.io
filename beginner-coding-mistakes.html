@@ -2,7 +2,24 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7954849947139093" crossorigin="anonymous"></script>
+<script>
+  // Ads only load after cookie consent is given -- see Privacy Policy > Cookie Policy
+  (function(){
+    function dnLoadAds(){
+      if(window.__dnAdsLoaded) return;
+      window.__dnAdsLoaded = true;
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7954849947139093";
+      s.crossOrigin = "anonymous";
+      document.head.appendChild(s);
+    }
+    window.dnLoadAds = dnLoadAds;
+    try{
+      if(localStorage.getItem('devnotes-cookie-consent') === 'accept'){ dnLoadAds(); }
+    }catch(e){}
+  })();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="10 common mistakes beginner programmers make, and exactly how to fix each one — from copy-pasting without understanding to skipping error messages.">
 <meta property="og:title" content="10 Common Beginner Coding Mistakes (and How to Fix Them) — devnotes">
@@ -22,10 +39,10 @@
   a{color:inherit;}
   header{border-bottom:2px solid var(--ink);padding:16px 24px;display:flex;align-items:center;justify-content:space-between;background:var(--paper);position:sticky;top:0;z-index:10;}
   .logo{font-family:'JetBrains Mono',monospace;font-weight:800;font-size:18px;letter-spacing:-0.5px;text-decoration:none;}
-  .logo span{color:var(--amber);}
+  .logo span{color:#9c5d10;}
   .back{font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--muted);text-decoration:none;}
   main{max-width:720px;margin:0 auto;padding:48px 24px 30px;}
-  .filetag{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--mint);background:#eaf5ef;display:inline-block;padding:2px 8px;border-radius:3px;margin-bottom:16px;}
+  .filetag{font-family:'JetBrains Mono',monospace;font-size:11px;color:#206b53;background:#eaf5ef;display:inline-block;padding:2px 8px;border-radius:3px;margin-bottom:16px;}
   h1{font-family:'JetBrains Mono',monospace;font-weight:800;font-size:30px;line-height:1.2;letter-spacing:-0.5px;margin-bottom:14px;}
   .meta{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--muted);margin-bottom:30px;border-bottom:1px dashed var(--line);padding-bottom:20px;}
   .lede{font-size:17px;color:#3a352b;margin-bottom:28px;}
@@ -35,9 +52,9 @@
   article li{margin-bottom:8px;}
   strong{color:var(--ink);}
   code{font-family:'JetBrains Mono',monospace;background:#eae6d8;padding:2px 6px;border-radius:3px;font-size:14px;}
-  .mistake-num{font-family:'JetBrains Mono',monospace;color:var(--amber);}
+  .mistake-num{font-family:'JetBrains Mono',monospace;color:#9c5d10;}
   .callout{background:var(--panel);border:1.5px solid var(--line);border-left:4px solid var(--amber);padding:16px 18px;margin:22px 0;font-size:14.5px;}
-  .callout .label{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--amber);text-transform:uppercase;letter-spacing:1px;margin-bottom:6px;}
+  .callout .label{font-family:'JetBrains Mono',monospace;font-size:11px;color:#9c5d10;text-transform:uppercase;letter-spacing:1px;margin-bottom:6px;}
   .cross-promo{max-width:720px;margin:36px auto;padding:0 24px;display:grid;grid-template-columns:1fr 1fr;gap:16px;}
   @media(max-width:600px){.cross-promo{grid-template-columns:1fr;}}
   .promo-card{border:1.5px solid var(--line);background:var(--panel);border-radius:8px;padding:20px;text-decoration:none;display:block;transition:transform .12s ease;}
@@ -52,7 +69,7 @@
     display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:18px;
   }
   .cta-block p{color:#c9d1d9;font-size:14px;max-width:38ch;margin:0;}
-  .cta-block .label{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--amber);text-transform:uppercase;letter-spacing:1px;margin-bottom:6px;display:block;}
+  .cta-block .label{font-family:'JetBrains Mono',monospace;font-size:11px;color:#9c5d10;text-transform:uppercase;letter-spacing:1px;margin-bottom:6px;display:block;}
   .cta-btns{display:flex;gap:10px;flex-wrap:wrap;}
   .cta-btn{font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:700;padding:11px 18px;border-radius:6px;text-decoration:none;white-space:nowrap;}
   .cta-btn.primary{background:var(--mint);color:#0d1a14;}
@@ -74,7 +91,7 @@
   <h1>10 Common Beginner Coding Mistakes (and How to Fix Them)</h1>
   <div class="meta">10 min read · devnotes</div>
 
-  <img src="cover-beginner-mistakes.png" alt="" style="width:100%;border-radius:10px;margin-bottom:24px;display:block;">
+  <img src="cover-beginner-mistakes.png" alt="Illustration of a winding path with four marked wrong turns leading to a final checkmark, representing common beginner coding mistakes" style="width:100%;border-radius:10px;margin-bottom:24px;display:block;">
   <p class="lede">Every single one of these is a mistake nearly every programmer made when starting out — including whoever's teaching you now. None of them mean you're bad at this. Here's how to spot each one and fix it.</p>
 
   <article>
@@ -102,7 +119,7 @@
     <p>Seeing someone else's polished project can feel discouraging when you're still writing your first loops. Everyone's timeline is different, and comparing your beginning to someone else's middle is a distorted comparison, not a useful one.</p>
 
     <h2><span class="mistake-num">8.</span> Not using version control from the start</h2>
-    <p>Editing files without any way to undo a bad change means one mistake can wipe out real progress. Git (covered in our <a href="course-developer-tools.html" style="color:var(--mint);">Developer Tools course</a>) exists specifically to prevent this — worth learning earlier than most people do.</p>
+    <p>Editing files without any way to undo a bad change means one mistake can wipe out real progress. Git (covered in our <a href="course-developer-tools.html" style="color:#206b53;">Developer Tools course</a>) exists specifically to prevent this — worth learning earlier than most people do.</p>
 
     <h2><span class="mistake-num">9.</span> Asking for help without describing what you tried</h2>
     <p>"It doesn't work" gives nobody enough to help you. Include the exact error message, what you expected to happen, and what you already tried — you'll get better answers faster, and often solve it yourself while writing the question.</p>
@@ -159,6 +176,7 @@
 <script>
   function dnCookieChoice(choice){
     try{ localStorage.setItem('devnotes-cookie-consent', choice); }catch(e){}
+    if(choice === 'accept' && typeof dnLoadAds === 'function'){ dnLoadAds(); }
     var b = document.getElementById('dn-cookie-banner');
     if(b) b.style.display = 'none';
   }

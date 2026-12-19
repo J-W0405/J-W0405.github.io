@@ -2,7 +2,24 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7954849947139093" crossorigin="anonymous"></script>
+<script>
+  // Ads only load after cookie consent is given -- see Privacy Policy > Cookie Policy
+  (function(){
+    function dnLoadAds(){
+      if(window.__dnAdsLoaded) return;
+      window.__dnAdsLoaded = true;
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7954849947139093";
+      s.crossOrigin = "anonymous";
+      document.head.appendChild(s);
+    }
+    window.dnLoadAds = dnLoadAds;
+    try{
+      if(localStorage.getItem('devnotes-cookie-consent') === 'accept'){ dnLoadAds(); }
+    }catch(e){}
+  })();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="Track your devnotes learning progress — see which lessons you've completed and what's next.">
 <meta property="og:title" content="My Learning — devnotes">
@@ -70,12 +87,12 @@
   a{color:inherit;text-decoration:none;}
   header{border-bottom:2px solid var(--ink);padding:16px 24px;display:flex;align-items:center;justify-content:space-between;background:var(--paper);position:sticky;top:0;z-index:10;}
   .logo{font-family:'JetBrains Mono',monospace;font-weight:800;font-size:18px;letter-spacing:-0.5px;}
-  .logo span{color:var(--amber);}
+  .logo span{color:#9c5d10;}
   .back{font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--muted);}
   .back:hover{color:var(--ink);}
 
   main{max-width:820px;margin:0 auto;padding:48px 24px 30px;}
-  .eyebrow{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--mint);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:14px;}
+  .eyebrow{font-family:'JetBrains Mono',monospace;font-size:12px;color:#206b53;text-transform:uppercase;letter-spacing:1.5px;margin-bottom:14px;}
   .eyebrow::before{content:"// ";color:var(--muted);}
   h1{font-family:'JetBrains Mono',monospace;font-weight:800;font-size:32px;line-height:1.2;letter-spacing:-0.5px;margin-bottom:12px;}
   .lede{font-size:16px;color:#3a352b;max-width:60ch;margin-bottom:14px;}
@@ -84,7 +101,7 @@
     background:var(--panel);border:1.5px solid var(--line);border-left:4px solid var(--amber);
     padding:14px 18px;font-size:13.5px;color:#3a352b;margin-bottom:36px;
   }
-  .device-note strong{display:block;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--amber);text-transform:uppercase;letter-spacing:1px;margin-bottom:6px;}
+  .device-note strong{display:block;font-family:'JetBrains Mono',monospace;font-size:11px;color:#9c5d10;text-transform:uppercase;letter-spacing:1px;margin-bottom:6px;}
 
   .stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:44px;}
   @media(max-width:600px){.stat-row{grid-template-columns:1fr;}}
@@ -95,7 +112,7 @@
   .course-block{border-top:2px solid var(--ink);padding-top:24px;margin-bottom:40px;}
   .course-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px;flex-wrap:wrap;gap:8px;}
   .course-head h2{font-family:'JetBrains Mono',monospace;font-size:19px;font-weight:700;}
-  .course-head .pct{font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--mint);}
+  .course-head .pct{font-family:'JetBrains Mono',monospace;font-size:13px;color:#206b53;}
   .progress-bar-track{height:8px;background:var(--panel);border:1.5px solid var(--line);border-radius:5px;overflow:hidden;margin-bottom:18px;}
   .progress-bar-fill{height:100%;background:var(--mint);width:0%;transition:width .3s ease;}
 
@@ -111,7 +128,7 @@
   .lesson-row .box.done{background:var(--mint);border-color:var(--mint);color:var(--ink);}
   .lesson-row.locked{color:var(--muted);}
   .lesson-row a{color:var(--ink);}
-  .lesson-row a:hover{color:var(--amber);}
+  .lesson-row a:hover{color:#9c5d10;}
 
   .empty{font-size:14px;color:var(--muted);padding:14px 0;}
 
@@ -179,7 +196,7 @@
             const done = dnIsComplete(key, l.id);
             rowsHtml += '<div class="lesson-row"><div class="box' + (done ? ' done' : '') + '">' + (done ? '✓' : '') + '</div><a href="' + l.url + '">' + l.name + '</a></div>';
           } else if(l.built){
-            rowsHtml += '<div class="lesson-row locked"><div class="box">🔒</div><span>' + l.name + ' — <a href="unlock.html" style="color:var(--mint);">included with membership</a></span></div>';
+            rowsHtml += '<div class="lesson-row locked"><div class="box">🔒</div><span>' + l.name + ' — <a href="unlock.html" style="color:#206b53;">included with membership</a></span></div>';
           } else {
             rowsHtml += '<div class="lesson-row locked"><div class="box">·</div><span>' + l.name + ' — coming soon</span></div>';
           }
@@ -211,6 +228,7 @@
 <script>
   function dnCookieChoice(choice){
     try{ localStorage.setItem('devnotes-cookie-consent', choice); }catch(e){}
+    if(choice === 'accept' && typeof dnLoadAds === 'function'){ dnLoadAds(); }
     var b = document.getElementById('dn-cookie-banner');
     if(b) b.style.display = 'none';
   }

@@ -2,7 +2,24 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7954849947139093" crossorigin="anonymous"></script>
+<script>
+  // Ads only load after cookie consent is given -- see Privacy Policy > Cookie Policy
+  (function(){
+    function dnLoadAds(){
+      if(window.__dnAdsLoaded) return;
+      window.__dnAdsLoaded = true;
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7954849947139093";
+      s.crossOrigin = "anonymous";
+      document.head.appendChild(s);
+    }
+    window.dnLoadAds = dnLoadAds;
+    try{
+      if(localStorage.getItem('devnotes-cookie-consent') === 'accept'){ dnLoadAds(); }
+    }catch(e){}
+  })();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="devnotes privacy policy: what data we collect, how we use cookies and ads, and your choices.">
 <meta property="og:title" content="Privacy Policy — devnotes">
@@ -19,14 +36,14 @@
   :root{--ink:#151b23;--paper:#f4f2ec;--panel:#ffffff;--line:#d8d3c5;--amber:#e0932e;--mint:#3fa980;--muted:#6b6558;}
   *{box-sizing:border-box;margin:0;padding:0;}
   body{background:var(--paper);color:var(--ink);font-family:'IBM Plex Sans',sans-serif;line-height:1.6;}
-  a{color:var(--mint);}
+  a{color:#206b53;}
   header{border-bottom:2px solid var(--ink);padding:16px 24px;display:flex;align-items:center;justify-content:space-between;background:var(--paper);position:sticky;top:0;z-index:10;}
   .logo{font-family:'JetBrains Mono',monospace;font-weight:800;font-size:18px;letter-spacing:-0.5px;text-decoration:none;color:var(--ink);}
-  .logo span{color:var(--amber);}
+  .logo span{color:#9c5d10;}
   .back{font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--muted);text-decoration:none;}
   .back:hover{color:var(--ink);}
   main{max-width:720px;margin:0 auto;padding:48px 24px 60px;}
-  .eyebrow{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--mint);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:14px;}
+  .eyebrow{font-family:'JetBrains Mono',monospace;font-size:12px;color:#206b53;text-transform:uppercase;letter-spacing:1.5px;margin-bottom:14px;}
   .eyebrow::before{content:"// ";color:var(--muted);}
   h1{font-family:'JetBrains Mono',monospace;font-weight:800;font-size:30px;line-height:1.2;letter-spacing:-0.5px;margin-bottom:10px;}
   .updated{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--muted);margin-bottom:32px;border-bottom:1px dashed var(--line);padding-bottom:20px;}
@@ -35,7 +52,7 @@
   ul{margin:0 0 16px 22px;font-size:15.5px;color:#292520;}
   li{margin-bottom:8px;}
   .callout{background:var(--panel);border:1.5px solid var(--line);border-left:4px solid var(--amber);padding:16px 18px;margin:20px 0;font-size:14px;}
-  .callout .label{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--amber);text-transform:uppercase;letter-spacing:1px;margin-bottom:6px;}
+  .callout .label{font-family:'JetBrains Mono',monospace;font-size:11px;color:#9c5d10;text-transform:uppercase;letter-spacing:1px;margin-bottom:6px;}
   footer{margin-top:50px;border-top:2px solid var(--ink);padding:24px;font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;}
 </style>
 </head>
@@ -60,6 +77,20 @@
     <li>Show ads, including ads personalized based on your browsing activity.</li>
   </ul>
 
+  <h2>Who operates this site</h2>
+  <p>devnotes is an independently run educational project operated by one person, based in Ontario, Canada. It is not a registered company or corporation. You can reach the operator directly at <a href="mailto:devnotes.help@gmail.com">devnotes.help@gmail.com</a>.</p>
+
+  <h2>Cookie Policy</h2>
+  <p>Cookies are small text files a site stores in your browser. Here's exactly what devnotes stores and why:</p>
+  <ul>
+    <li><strong>devnotes-cookie-consent</strong> — remembers your cookie choice (accept/reject). Essential.</li>
+    <li><strong>devnotes-lang</strong> — remembers whether you're viewing the site in English or Spanish. Essential.</li>
+    <li><strong>devnotes-progress</strong>, <strong>devnotes-tab</strong> — remembers which lessons you've completed and which homepage tab you last viewed, so the site feels consistent between visits. Essential (stored only in your browser, never sent to us).</li>
+    <li><strong>devnotes-license-verified</strong>, <strong>devnotes-license-key</strong> — stored only if you've unlocked the paid membership, so you don't have to re-enter your license key on every page. Essential for members.</li>
+    <li><strong>Google AdSense cookies</strong> — set only after you click "Accept all" on the cookie banner, used to show and measure ads (see below). Non-essential.</li>
+  </ul>
+  <p>Ads and their cookies do not load until you accept them in the cookie banner. If you choose "Reject non-essential," no advertising cookies are set and no ad script loads, though you may still see fewer or non-personalized ads rather than none.</p>
+
   <h2>Advertising &amp; Google AdSense</h2>
   <p>This site displays ads through Google AdSense (or other ad networks). These third-party providers may use cookies to show you ads based on your prior visits to this site or other sites on the internet.</p>
   <ul>
@@ -72,6 +103,19 @@
     <div class="label">your control</div>
     You can block or delete cookies anytime through your browser settings. Some site features may work differently without them.
   </div>
+
+  <h2>Other third-party services we use</h2>
+  <ul>
+    <li><strong>Google Fonts</strong> — loads the site's typefaces from Google's servers.</li>
+    <li><strong>Gumroad</strong> — handles all membership payments and verifies license keys. When you enter a license key, it's sent directly to Gumroad's servers to check whether it's valid; we never see or store your payment details.</li>
+    <li><strong>Ko-fi</strong> — an optional, separate site we link to for voluntary donations. We don't receive any personal information from Ko-fi.</li>
+  </ul>
+
+  <h2>Image rights</h2>
+  <p>All illustrations and cover images on this site were created specifically for devnotes. We don't use stock photos or third-party images without rights to do so.</p>
+
+  <h2>Your rights, wherever you're visiting from</h2>
+  <p>devnotes is operated from Canada and handles data in line with Canadian privacy law (PIPEDA). If you're visiting from the European Union/UK or from California, you also have rights under GDPR or CCPA respectively — in short, the right to know what's collected and to opt out of personalized advertising, which you can do through the cookie banner or <a href="https://adssettings.google.com" target="_blank" rel="noopener">Google Ads Settings</a> at any time.</p>
 
   <h2>Links to other sites</h2>
   <p>This site may contain links to other pages or external resources. We're not responsible for the privacy practices of those sites, so we recommend reading their own policies.</p>
@@ -102,6 +146,7 @@
 <script>
   function dnCookieChoice(choice){
     try{ localStorage.setItem('devnotes-cookie-consent', choice); }catch(e){}
+    if(choice === 'accept' && typeof dnLoadAds === 'function'){ dnLoadAds(); }
     var b = document.getElementById('dn-cookie-banner');
     if(b) b.style.display = 'none';
   }
