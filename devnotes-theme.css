@@ -1,0 +1,80 @@
+/* devnotes theme layer
+   Loaded AFTER each page's own <style>, so it wins at equal specificity.
+   Three "hands" on every page:
+     machine  -> JetBrains Mono (code, labels, structure)
+     author   -> IBM Plex Sans  (prose)
+     pen      -> Caveat         (margin notes, in blue ballpoint)
+*/
+:root{
+  --pen:#26478f;          /* ballpoint blue, 7.9:1 on paper */
+  --hl:#f6dc8a;           /* highlighter */
+  --note:#fdf6d8;         /* sticky note */
+  --note-line:#e6d79a;
+  --hand:'Caveat','Segoe Print','Bradley Hand',cursive;
+}
+
+::selection{background:var(--hl);color:#151b23;}
+html{scroll-behavior:smooth;}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto;}}
+
+/* The "AD SLOT" boxes were dev placeholders (no <ins> units exist), so they only
+   showed internal text to visitors. Auto ads still work through the loader script. */
+.ad-slot{display:none !important;}
+
+/* ---- links inside reading text read as links ---- */
+article p a, article li a, .callout a, .lede a, main p a:not(.btn):not(.pricing-btn):not(.continue-btn):not(.next-btn){
+  color:var(--pen);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1.5px;
+}
+article p a:hover, article li a:hover, .callout a:hover{background:var(--hl);}
+
+/* ---- callouts: sticky note + pen label instead of tracked caps ---- */
+.callout{
+  background:var(--note);border:1px solid var(--note-line);border-left:1px solid var(--note-line);
+  box-shadow:3px 3px 0 var(--line);
+}
+.callout .label{
+  font-family:var(--hand);font-size:23px;line-height:1;font-weight:700;
+  color:var(--pen);text-transform:none;letter-spacing:0;margin-bottom:6px;
+}
+.callout.exercise{background:#fff;border:1.5px dashed #3fa980;box-shadow:none;}
+.callout.exercise .label{color:var(--pen);}
+
+/* ---- code reads like a printout pasted into the notebook ---- */
+.code-block{border-radius:4px;box-shadow:4px 4px 0 var(--line);}
+
+/* ---- primary actions: one stamped-button language everywhere ---- */
+.continue-btn,.next-btn,.pricing-btn,.complete-btn{
+  border:2px solid #151b23;
+  box-shadow:3px 3px 0 #151b23;
+  transition:transform .12s ease,box-shadow .12s ease,background .12s ease;
+}
+.continue-btn:hover,.next-btn:hover,.pricing-btn:hover{
+  background:var(--amber);transform:translate(-1px,-1px);box-shadow:4px 4px 0 #151b23;opacity:1;
+}
+.continue-btn:active,.next-btn:active,.pricing-btn:active,.complete-btn:active{
+  transform:translate(2px,2px);box-shadow:1px 1px 0 #151b23;
+}
+.complete-btn:hover{opacity:1;background:#fff;}
+.complete-btn.done:hover{background:var(--mint);}
+.pricing-card .pricing-btn{box-shadow:3px 3px 0 var(--amber);border-color:#151b23;}
+.pricing-card .pricing-btn:hover{box-shadow:4px 4px 0 var(--amber);}
+.pricing-card .pricing-btn:active{box-shadow:1px 1px 0 var(--amber);}
+
+/* ---- pricing label: pen on dark instead of tracked caps ---- */
+.pricing-card .label{
+  font-family:var(--hand);font-size:23px;line-height:1;font-weight:700;
+  color:#f3c275;text-transform:none;letter-spacing:0;
+}
+
+/* ---- trust strip: quiet fine print, no emoji cards ---- */
+.trust-strip{gap:0 28px;}
+.trust-item{
+  border:none;border-top:1px dashed var(--line);background:transparent;
+  text-align:left;padding:12px 2px;
+}
+.trust-item .ic{display:none;}
+
+/* ---- small things ---- */
+.next-nav{box-shadow:4px 4px 0 var(--line);}
+footer a:hover{color:#151b23;text-decoration:underline;text-underline-offset:3px;}
+article h2,.about-top h2{text-wrap:balance;}
